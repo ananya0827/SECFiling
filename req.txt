@@ -1,0 +1,25 @@
+# torch 2.1.x has no wheels for newer Python (e.g. 3.13); use 2.6+ from PyPI for your platform.
+torch>=2.6.0,<3
+torchvision>=0.21.0,<0.26
+torchaudio>=2.6.0,<3
+
+# sentence-transformers 2.2.2 breaks with new huggingface_hub (cached_download removed).
+transformers>=4.39.0,<5
+sentence-transformers>=2.7.0,<3.0
+huggingface_hub>=0.23.0,<1.0
+
+# Use langchain_core + text_splitters + community (no langchain.chains / RetrievalQA)
+langchain-core>=0.1.42,<0.2
+langchain-text-splitters>=0.0.1,<0.1
+langchain-community>=0.0.32,<0.1
+
+# 1.7.4 has no wheel for newer Python; PyPI offers 1.9+ for this platform
+faiss-cpu>=1.9.0,<2
+beautifulsoup4
+requests
+tqdm
+regex
+
+sec-api
+python-dotenv>=1.0.0
+streamlit>=1.28.0

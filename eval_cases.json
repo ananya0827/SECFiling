@@ -1,0 +1,44 @@
+{
+  "resolve": [
+    {
+      "input": "AAPL",
+      "expect_cik": "320193",
+      "note": "Ticker -> Apple CIK (sec-api may return with or without leading zeros)"
+    },
+    {
+      "input": "google",
+      "expect_cik": "1652044",
+      "note": "Brand name -> Alphabet via alias / mapping"
+    },
+    {
+      "input": "Microsoft",
+      "expect_cik": "789019",
+      "note": "Company name"
+    }
+  ],
+  "filing": {
+    "cik": "0000320193",
+    "year": "2023",
+    "url_substrings": ["sec.gov", "Archives", "aapl-20230930"]
+  },
+  "retrieval": {
+    "cik": "0000320193",
+    "year": "2023",
+    "questions": [
+      {
+        "id": "risks",
+        "question": "What are the principal risk factors discussed in the filing?",
+        "keywords": ["risk", "operat", "business"],
+        "k": 4,
+        "min_hits": 2
+      },
+      {
+        "id": "segments",
+        "question": "How does the company describe its business or products?",
+        "keywords": ["product", "service", "revenue"],
+        "k": 4,
+        "min_hits": 2
+      }
+    ]
+  }
+}

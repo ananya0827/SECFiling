@@ -1,0 +1,14 @@
+# Environment and secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# OS
+.DS_Store
+
+# Virtual environment (create locally: python -m venv .venv)
+.venv/
