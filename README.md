@@ -149,3 +149,23 @@ This tool is for **educational** use. SEC filings are public; still respect [SEC
 | No 10-K warning | Issuer may not file **10-K** (e.g. foreign companies often use **20-F**); this app does not load non–10-K forms. Or try another year. |
 | HF inference errors | Token permissions, model license on Hub, `HF_LLM_MODEL` valid for Inference. |
 | Mashed words in old runs | Reload filing after updating text extraction; chunks are rebuilt on load. |
+
+---
+
+## GitHub
+
+The repo is set up with **`.gitignore`** so `.env` and `.venv` are not committed. Copy **`.env.example`** to **`.env`** on any machine and add your keys.
+
+1. Create a new empty repository on [GitHub](https://github.com/new) (no README/license if you already have them locally).
+2. From this project folder:
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin main
+```
+
+3. **Never** commit `.env` or paste API keys into GitHub issues or README.
+
+To run the app after cloning: `python -m venv .venv`, `pip install -r req.txt`, copy `.env.example` → `.env`, then `streamlit run app.py`.
+
+**Hosting the live app** (Streamlit in the browser for others) is separate: use [Streamlit Community Cloud](https://streamlit.io/cloud) (connect the repo, add secrets in the dashboard) or any server with Python. The GitHub repo holds the code; secrets stay in the host’s environment.
