@@ -6,7 +6,8 @@ import streamlit as st
 
 from sec_fetcher import load_company_reference, resolve_cik, get_10k_url, fetch_section, clean_text
 from rag import build_vectorstore, build_retriever, run_rag
-from evaluator import Timer, score_retrieval, score_correctness, mean_retrieval_score
+from evaluator import (Timer, score_retrieval, score_correctness,
+                       mean_retrieval_score, hit_rate, answer_word_count, context_density)
 
 st.set_page_config(page_title="SEC 10-K Analyst", page_icon="📊", layout="centered")
 st.title("📊 SEC 10-K Filing Analyst")
@@ -127,6 +128,7 @@ if st.session_state.loaded:
                 scored_chunks = score_retrieval(question, source_docs)
                 avg_score     = mean_retrieval_score(scored_chunks)
                 rag_latency   = timer.report().get("retrieve_and_generate", 0)
+                lat           = timer.report()
 
                 effective_gt = gt_input.strip()
                 if not effective_gt and chosen != "— type your own —":
@@ -134,12 +136,30 @@ if st.session_state.loaded:
                     if match:
                         effective_gt = match["answer"]
 
-                cols = st.columns(3 if effective_gt else 2)
-                cols[0].metric("Latency", f"{rag_latency}s")
-                cols[1].metric("Avg retrieval relevance", f"{avg_score:.0%}")
+                st.markdown("#### Evaluation Metrics")
+
+                # Row 1 — retrieval & generation
+                c1, c2, c3, c4 = st.columns(4)
+                c1.metric("Total latency", f"{rag_latency}s")
+                c2.metric("Avg retrieval relevance", f"{avg_score:.0%}")
+                c3.metric("Retrieval hit rate", f"{hit_rate(scored_chunks):.0%}",
+                          help="% of retrieved chunks above 0.4 relevance threshold")
+                c4.metric("Chunks retrieved", len(scored_chunks))
+
+                # Row 2 — answer & context quality
+                c5, c6, c7, c8 = st.columns(4)
+                c5.metric("Answer length", f"{answer_word_count(answer)} words")
+                c6.metric("Context density", f"{context_density(scored_chunks)}x",
+                          help="Max / mean chunk score — higher means retrieval was focused")
+                c7.metric("Fetch time", f"{lat.get('fetch', '?')}s")
+                c8.metric("Embed time", f"{lat.get('embed', '?')}s")
+
+                # Row 3 — correctness (only if ground truth available)
                 if effective_gt:
                     correctness = score_correctness(answer, effective_gt)
-                    cols[2].metric("Answer correctness", f"{correctness:.0%}")
+                    st.markdown("---")
+                    col_gt, _ = st.columns([1, 2])
+                    col_gt.metric("Answer correctness vs ground truth", f"{correctness:.0%}")
 
                 if show_chunks and scored_chunks:
                     with st.expander(f"Retrieved chunks ({len(scored_chunks)})"):

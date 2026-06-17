@@ -42,3 +42,25 @@ def mean_retrieval_score(scored_chunks: list[dict]) -> float:
     if not scored_chunks:
         return 0.0
     return round(np.mean([c["score"] for c in scored_chunks]), 3)
+
+
+def hit_rate(scored_chunks: list[dict], threshold: float = 0.4) -> float:
+    """Fraction of retrieved chunks above relevance threshold."""
+    if not scored_chunks:
+        return 0.0
+    hits = sum(1 for c in scored_chunks if c["score"] >= threshold)
+    return round(hits / len(scored_chunks), 3)
+
+
+def answer_word_count(answer: str) -> int:
+    return len(answer.split())
+
+
+def context_density(scored_chunks: list[dict]) -> float:
+    """Ratio of max score to mean score — higher means one chunk dominated (focused retrieval)."""
+    if not scored_chunks:
+        return 0.0
+    scores = [c["score"] for c in scored_chunks]
+    if np.mean(scores) == 0:
+        return 0.0
+    return round(float(max(scores) / np.mean(scores)), 2)
