@@ -4,6 +4,7 @@ requests
 beautifulsoup4
 sec-api
 langchain
+langchain-text-splitters
 langchain-huggingface
 langchain-community
 faiss-cpu

@@ -10,7 +10,7 @@ if HF_API_TOKEN:
     os.environ["HUGGINGFACEHUB_API_TOKEN"] = HF_API_TOKEN
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-LLM_REPO_ID = "mistralai/Mistral-7B-Instruct-v0.1"
+LLM_REPO_ID = "HuggingFaceH4/zephyr-7b-beta"
 
 CHUNK_SIZE = 1500
 CHUNK_OVERLAP = 300
