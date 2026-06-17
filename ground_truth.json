@@ -1,0 +1,26 @@
+[
+  {
+    "company": "apple",
+    "year": "2023",
+    "question": "What are Apple's main risk factors related to global supply chain?",
+    "answer": "Apple faces risks from reliance on single-source suppliers, geopolitical tensions particularly involving China and Taiwan, and disruptions from natural disasters or public health crises that could affect manufacturing and component availability."
+  },
+  {
+    "company": "apple",
+    "year": "2023",
+    "question": "What risks does Apple face related to competition?",
+    "answer": "Apple faces intense competition across all its product and service categories from companies with significant resources. Competitors may imitate Apple's products, and rapid technological change could render existing products obsolete."
+  },
+  {
+    "company": "microsoft",
+    "year": "2023",
+    "question": "What cybersecurity risks does Microsoft disclose?",
+    "answer": "Microsoft faces risks from sophisticated cyberattacks including nation-state actors, vulnerabilities in its software products, and the challenge of securing its cloud infrastructure against breaches that could harm customers and damage Microsoft's reputation."
+  },
+  {
+    "company": "tesla",
+    "year": "2023",
+    "question": "What are Tesla's primary manufacturing risks?",
+    "answer": "Tesla faces risks from production ramp challenges at new factories, dependency on a limited number of manufacturing facilities, supply chain constraints for key components including lithium and semiconductors, and quality control issues at scale."
+  }
+]
